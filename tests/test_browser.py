@@ -219,7 +219,8 @@ def test_tab_bar_shows_more_content_arrow_on_small_screens(open_page):
     page.click("#perfil .tab-scroll-right")
     page.wait_for_timeout(600)
     assert "more-left" in wrap.get_attribute("class")
-    assert "more-right" not in page.locator("#trabajo .tablist-wrap").get_attribute("class")
+    # Mi trabajo tiene 3 pestañas: en celular tampoco caben y deben mostrar la flecha
+    assert "more-right" in page.locator("#trabajo .tablist-wrap").get_attribute("class")
 
 
 def test_panel_pager_moves_between_tabs(open_page):

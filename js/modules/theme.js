@@ -1,5 +1,5 @@
 /* Light / dark theme toggle. Remembers the choice in this browser. */
-import { safeGet, safeSet } from "./utils.js?v=202611120410";
+import { safeGet, safeSet } from "./utils.js?v=202611281846";
 
 var STORAGE_KEY = "ldb_portfolio_theme";
 

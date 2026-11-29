@@ -1,8 +1,8 @@
 /* "Documentos y certificaciones": hidden until the visitor asks for them,
    paginated, and shown only as images (no download). Data: data/documents.json */
-import { escapeHtml, fetchJSON, formatMonth, setCount, scrollToSection, showLoadError } from "./utils.js?v=202611120410";
-import { paginate, renderPagination } from "./pagination.js?v=202611120410";
-import { openViewer } from "./viewer.js?v=202611120410";
+import { escapeHtml, fetchJSON, formatMonth, setCount, scrollToSection, showLoadError } from "./utils.js?v=202611281846";
+import { paginate, renderPagination } from "./pagination.js?v=202611281846";
+import { openViewer } from "./viewer.js?v=202611281846";
 
 export function initDocuments() {
   var section = document.getElementById("documentos");

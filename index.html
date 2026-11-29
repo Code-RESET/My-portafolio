@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://code-reset.github.io/My-portafolio/assets/og-image.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/styles.css?v=202611120410">
+<link rel="stylesheet" href="css/styles.css?v=202611281846">
 
 <script type="application/ld+json">
 {
@@ -113,6 +113,7 @@
       <div class="tablist reveal" role="tablist" aria-label="Tipo de proyecto">
         <button type="button" role="tab" class="tab" id="tab-instalaciones" aria-controls="instalaciones">Instalaciones <span class="tab-count">4</span></button>
         <button type="button" role="tab" class="tab" id="tab-proyectos" aria-controls="proyectos">Aplicaciones <span class="tab-count" data-count="apps">10</span></button>
+        <button type="button" role="tab" class="tab" id="tab-automatizacion" aria-controls="automatizacion">Bots con IA <span class="tab-count">1</span></button>
       </div>
       <div class="tabpanel" role="tabpanel" id="instalaciones" aria-labelledby="tab-instalaciones" tabindex="0">
         <article class="case-card case-card--pair reveal" id="caso-tiida">
@@ -202,6 +203,26 @@
         <div class="projects-grid" id="appsGrid" data-page-size="6" aria-live="polite"></div>
         <nav class="pagination" id="appsPagination" hidden></nav>
         <noscript><p class="section-text">Activa JavaScript para ver las aplicaciones.</p></noscript>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="automatizacion" aria-labelledby="tab-automatizacion" tabindex="0">
+        <article class="case-card reveal" id="caso-bot-whatsapp">
+          <div class="case-shot">
+            <img width="720" height="620" src="assets/projects/bot-whatsapp-diagrama.jpg" alt="Diagrama del bot: el cliente escribe por WhatsApp, n8n filtra el mensaje, un agente de IA consulta Google Calendar, agenda la cita o avisa al dueño por correo, y responde al cliente" loading="lazy">
+          </div>
+          <div class="case-info">
+            <h3>Bot de WhatsApp con IA y agenda</h3>
+            <p class="project-tag">code-RESET · n8n · Probado en mi propio taller</p>
+            <p>Hice un asistente de WhatsApp que atiende a los clientes de mi taller a cualquier hora. Responde precios y dudas, revisa qué horarios están libres en Google Calendar, agenda la cita cuando el cliente la confirma y me avisa por correo cuando un caso necesita a una persona. Si algo falla, me llega una alerta.</p>
+            <ul class="case-facts">
+              <li>Recuerda la conversación de cada cliente por separado.</li>
+              <li>Solo ofrece horarios libres y válidos, y respeta el día de descanso.</li>
+              <li>No inventa precios: usa solo los del negocio.</li>
+              <li>Ignora stickers, audios y avisos de "leído" para no gastar de más.</li>
+            </ul>
+            <p class="project-stack">n8n · Meta WhatsApp Cloud API · Google Gemini · Google Calendar · Gmail</p>
+            <p>Hoy funciona con el número de prueba de Meta. El siguiente paso es pasarlo al número real del negocio y ofrecerlo a clínicas, spas y talleres.</p>
+          </div>
+        </article>
       </div>
       </div>
     </div>
@@ -518,6 +539,6 @@
   </div>
 </div>
 
-<script type="module" src="js/main.js?v=202611120410"></script>
+<script type="module" src="js/main.js?v=202611281846"></script>
 </body>
 </html>
