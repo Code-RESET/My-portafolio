@@ -757,6 +757,7 @@ button.project-shot:focus-visible, .page-btn:focus-visible, .viewer-nav:focus-vi
 .case-info > p:not(.project-tag) { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
 .reading { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.95em; color: var(--text); white-space: nowrap; }
 .case-facts { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 8px; font-size: 14px; line-height: 1.55; color: var(--text-soft); }
+.case-info .case-facts + .project-stack { margin: 16px 0 12px; }
 
 /* EDUCATION */
 .edu-card {
