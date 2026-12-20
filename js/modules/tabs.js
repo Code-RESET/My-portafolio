@@ -4,7 +4,7 @@
    Links to anything inside a hidden panel (#caso-minero, #documentos…) open
    the right tab first and then scroll to it, so old links keep working. */
 
-import { escapeHtml } from "./utils.js?v=202612200259";
+import { escapeHtml } from "./utils.js?v=202612200304";
 
 /* A broken link such as #% must not stop the page. */
 function safeDecode(value) {
