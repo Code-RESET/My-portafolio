@@ -36,12 +36,12 @@
     "id": "hernandez-autoclimas",
     "name": "Hernández Autoclimas",
     "tag": "Sistema administrativo para taller automotriz",
-    "description": "Sistema para un taller de clima y calefacción automotriz en Torreón, Coahuila: agenda, clientes, vehículos, órdenes de servicio, garantías, cotizaciones en PDF, pagos, catálogo y reportes. A octubre de 2026 el taller ya entregó 16 servicios registrados en la app.",
+    "description": "Sistema para un taller de clima y calefacción automotriz: agenda, clientes, vehículos, órdenes de servicio, garantías, cotizaciones en PDF, pagos, catálogo y reportes. A octubre de 2026 el taller ya entregó 16 servicios registrados en la app.",
     "stack": ["Firebase Auth", "Firestore", "PWA"],
     "images": [
       { "src": "assets/projects/autoclimas-menu.jpg", "alt": "Menú del sistema de Hernández Autoclimas con agenda, clientes, vehículos, órdenes, garantías, cotizaciones, pagos, catálogo y reportes" },
       { "src": "assets/projects/autoclimas-servicios.jpg", "alt": "Gráfica de servicios por estado con 16 servicios entregados" },
-      { "src": "assets/projects/autoclimas-cotizacion.jpg", "alt": "Cotización en PDF generada por el sistema, con los datos del cliente tapados" },
+      { "src": "assets/projects/autoclimas-cotizacion.jpg", "alt": "Cotización en PDF generada por el sistema, con los datos y montos del cliente tapados" },
       { "src": "assets/projects/autoclimas-login.jpg", "alt": "Pantalla de acceso de Hernández Autoclimas" }
     ]
   },

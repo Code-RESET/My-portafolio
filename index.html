@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Luis Ángel Díaz Bernal — Portafolio profesional</title>
-<meta name="description" content="Soy Ingeniero Mecatrónico en la Región Laguna: electrónica automotriz, seguridad y rastreo GPS, domótica y aplicaciones para negocios. Más de 10 años y más de 100 instalaciones.">
+<meta name="description" content="Soy Ingeniero Mecatrónico en la Región Laguna: electrónica automotriz, seguridad y rastreo GPS, domótica y aplicaciones para negocios. Más de 15 años y más de 100 instalaciones.">
 <link rel="canonical" href="https://code-reset.github.io/My-portafolio/">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://code-reset.github.io/My-portafolio/">
 <meta property="og:title" content="Luis Ángel Díaz Bernal — Portafolio profesional">
-<meta property="og:description" content="Soy Ingeniero Mecatrónico en la Región Laguna: electrónica automotriz, seguridad y rastreo GPS, domótica y aplicaciones para negocios. Más de 10 años y más de 100 instalaciones.">
+<meta property="og:description" content="Soy Ingeniero Mecatrónico en la Región Laguna: electrónica automotriz, seguridad y rastreo GPS, domótica y aplicaciones para negocios. Más de 15 años y más de 100 instalaciones.">
 <meta property="og:image" content="https://code-reset.github.io/My-portafolio/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,11 +18,22 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Luis Ángel Díaz Bernal — Portafolio profesional">
-<meta name="twitter:description" content="Soy Ingeniero Mecatrónico en la Región Laguna: electrónica automotriz, seguridad y rastreo GPS, domótica y aplicaciones para negocios. Más de 10 años y más de 100 instalaciones.">
+<meta name="twitter:description" content="Soy Ingeniero Mecatrónico en la Región Laguna: electrónica automotriz, seguridad y rastreo GPS, domótica y aplicaciones para negocios. Más de 15 años y más de 100 instalaciones.">
 <meta name="twitter:image" content="https://code-reset.github.io/My-portafolio/assets/og-image.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/styles.css?v=202611120410">
+<script>
+  /* Runs before the page paints: applies the saved theme (no flash) and marks
+     that JavaScript works, so the fade-in animation only hides content when it
+     can show it again. If the modules fail to start, everything is shown. */
+  (function () {
+    var root = document.documentElement;
+    try { var t = localStorage.getItem("ldb_portfolio_theme"); if (t) root.setAttribute("data-theme", t); } catch (e) {}
+    root.classList.add("js");
+    setTimeout(function () { if (!window.__portfolioReady) root.classList.add("reveal-all"); }, 3000);
+  })();
+</script>
+<link rel="stylesheet" href="css/styles.css?v=202612200259">
 
 <script type="application/ld+json">
 {
@@ -48,7 +59,7 @@
 
 <nav id="navbar" class="navbar">
   <div class="navbar-inner">
-    <a href="#top" class="nav-logo" aria-label="Inicio">Luis Ángel Díaz Bernal</a>
+    <a href="#top" class="nav-logo">Luis Ángel Díaz Bernal</a>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -242,7 +253,7 @@
           <blockquote>«Antes tenía que hacer los registros desde la PC, porque Excel en el teléfono es complicado por el tamaño, sin mencionar las fórmulas para los cálculos. Con la app de HD Crédit todo cambió: los registros son más rápidos, tengo respaldo en la nube y los veo en cualquier dispositivo. 10 de 10, la mejor inversión para mi negocio.»</blockquote>
           <figcaption>
             <span class="testimonial-name">Luis</span>
-            <span class="testimonial-ctx">HD Crédit · Control de cobros y cartera de crédito</span>
+            <span class="testimonial-ctx">Dueño de HD Crédit · Control de cobros y cartera de crédito</span>
             <a class="timeline-link" href="assets/testimonios/hdcredit-chat.jpg" target="_blank" data-title="Conversación original con Luis" data-meta="HD Crédit · captura publicada con su permiso" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.1 2.6 5.5L5 21l4.8-1.9c.7.2 1.4.3 2.2.3 5 0 9-3.6 9-8S17 3 12 3Z"/></svg>
               Ver conversación original
@@ -260,9 +271,9 @@
       <div class="about-intro">
         <p class="section-text reveal">Soy Ingeniero Mecatrónico con experiencia práctica en instalaciones eléctricas y electrónicas automotrices, sistemas de seguridad y rastreo GPS, domótica y desarrollo de aplicaciones para la gestión de negocios. Me enfoco en el diagnóstico de fallas, la integración de tecnologías y la creación de soluciones que conectan sistemas físicos con herramientas digitales.</p>
         <p class="section-text reveal">Me dedico a la seguridad automotriz desde 2009 y llevo más de 100 instalaciones de alarmas y GPS, con muy pocas garantías y casi ninguna falla que se repita.</p>
-        <p class="section-text reveal">Hoy tengo tres negocios: <strong>Alarmas y GPS RESET</strong>, donde instalo alarmas, GPS e iluminación LED; <strong>Tu Casa Inteligente</strong>, donde automatizo casas; y <strong class="nowrap">code-RESET</strong>, donde hago apps y páginas web a la medida.</p>
+        <p class="section-text reveal">Tengo tres negocios: <strong>Alarmas y GPS RESET</strong>, donde instalo alarmas, GPS e iluminación LED; <strong>Tu Casa Inteligente</strong>, donde automatizo casas; y <strong class="nowrap">code-RESET</strong>, donde hago apps y páginas web a la medida.</p>
         <dl class="readout reveal">
-          <div><dt>Años en seguridad automotriz</dt><dd>10+</dd></div>
+          <div><dt>Años en seguridad automotriz</dt><dd>15+</dd></div>
           <div><dt>Instalaciones de alarmas y GPS</dt><dd>100+</dd></div>
           <div><dt>Apps web desarrolladas</dt><dd data-count="apps">10</dd></div>
           <div><dt>Certificados y constancias</dt><dd data-count="docs">15</dd></div>
@@ -518,6 +529,6 @@
   </div>
 </div>
 
-<script type="module" src="js/main.js?v=202611120410"></script>
+<script type="module" src="js/main.js?v=202612200259"></script>
 </body>
 </html>

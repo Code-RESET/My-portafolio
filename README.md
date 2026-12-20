@@ -23,6 +23,7 @@ js/modules/
   tabs.js               Pestañas. Un enlace a algo dentro de una pestaña (#documentos,
                         #caso-minero…) abre esa pestaña solo.
   contact.js            Arma correo, teléfono y enlaces de WhatsApp.
+  links.js              Marca con ↗ los enlaces a otros sitios y abre las capturas de chats en el visor.
   pagination.js         Paginación reutilizable (apps y documentos).
   viewer.js             Visor de imágenes: vista previa de apps y documentos.
   apps.js               Sección "Aplicaciones desarrolladas" (lee data/apps.json).
@@ -90,5 +91,6 @@ python3 -m http.server 8000        # y abre http://localhost:8000
 - **Documentos de identidad excluidos**: acta de nacimiento, CURP y constancias fiscales/RFC no se publican. El CURP está tapado en los certificados que lo incluyen.
 - **Datos de clientes**: en las capturas se tapan nombres completos, teléfonos, direcciones, montos y usuarios de administrador.
 - **Solo ver, no descargar**: los documentos se muestran como imágenes sin enlace de descarga. Cualquier imagen que se ve en pantalla puede capturarse; no publiques nada que no deba verse.
-- **Contacto protegido contra scraping**: el correo y el teléfono no aparecen completos en el HTML; se arman en el navegador.
+- **Contacto**: el correo no aparece completo en el HTML (se arma en el navegador). El teléfono sí está en el HTML porque lo usan los botones de WhatsApp; es el número público del negocio.
+- **Capturas**: antes de subir una imagen, revisar a mano que no se vea dirección, teléfono, folio, nombre completo ni foto de perfil del cliente. Las pruebas automáticas solo revisan texto, no imágenes.
 - **Texto sin HTML**: todo lo que viene de los archivos JSON se escapa antes de mostrarse, así un texto con `<` o comillas no rompe la página.

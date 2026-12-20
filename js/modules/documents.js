@@ -1,8 +1,8 @@
 /* "Documentos y certificaciones": hidden until the visitor asks for them,
    paginated, and shown only as images (no download). Data: data/documents.json */
-import { escapeHtml, fetchJSON, formatMonth, setCount, scrollToSection, showLoadError } from "./utils.js?v=202611120410";
-import { paginate, renderPagination } from "./pagination.js?v=202611120410";
-import { openViewer } from "./viewer.js?v=202611120410";
+import { escapeHtml, fetchJSON, formatMonth, setCount, scrollToSection, showLoadError } from "./utils.js?v=202612200259";
+import { paginate, renderPagination } from "./pagination.js?v=202612200259";
+import { openViewer } from "./viewer.js?v=202612200259";
 
 export function initDocuments() {
   var section = document.getElementById("documentos");
@@ -15,6 +15,7 @@ export function initDocuments() {
   var docs = [];
   var page = 1;
   var visible = false;
+  var loaded = false;
 
   fetchJSON("data/documents.json").then(function (data) {
     if (!data) {
@@ -22,6 +23,7 @@ export function initDocuments() {
       showLoadError(grid, "No se pudieron cargar los documentos.");
       return;
     }
+    loaded = true;
     docs = data.filter(function (d) { return d && d.title && d.pages && d.pages.length; });
     setCount("docs", docs.length);
     update(false);
@@ -36,7 +38,12 @@ export function initDocuments() {
   grid.addEventListener("contextmenu", function (e) { e.preventDefault(); });
 
   function update(scroll) {
-    toggle.hidden = docs.length === 0;
+    toggle.hidden = loaded && docs.length === 0;
+    if (!loaded) {
+      toggle.textContent = "Cargando documentos…";
+      if (visible) grid.hidden = false;
+      return;
+    }
     toggle.textContent = visible ? "Ocultar documentos" : "Ver mis " + docs.length + " documentos";
     toggle.setAttribute("aria-expanded", String(visible));
     grid.hidden = !visible;

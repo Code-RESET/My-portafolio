@@ -4,13 +4,20 @@
    Links to anything inside a hidden panel (#caso-minero, #documentos…) open
    the right tab first and then scroll to it, so old links keep working. */
 
+import { escapeHtml } from "./utils.js?v=202612200259";
+
+/* A broken link such as #% must not stop the page. */
+function safeDecode(value) {
+  try { return decodeURIComponent(value); } catch (e) { return value; }
+}
+
 export function initTabs() {
   document.querySelectorAll("[data-tabs]").forEach(setup);
 
   document.addEventListener("click", function (e) {
     var link = e.target.closest && e.target.closest('a[href^="#"]');
     if (!link) return;
-    var id = decodeURIComponent(link.getAttribute("href").slice(1));
+    var id = safeDecode(link.getAttribute("href").slice(1));
     if (id && openTarget(id)) {
       e.preventDefault();
       if (history.pushState) history.pushState(null, "", "#" + id);
@@ -18,11 +25,11 @@ export function initTabs() {
   });
 
   window.addEventListener("hashchange", function () {
-    openTarget(decodeURIComponent(location.hash.slice(1)));
+    openTarget(safeDecode(location.hash.slice(1)));
   });
 
   if (location.hash) {
-    var initial = decodeURIComponent(location.hash.slice(1));
+    var initial = safeDecode(location.hash.slice(1));
     /* Wait one frame so the page has its final layout before scrolling. */
     requestAnimationFrame(function () { openTarget(initial); });
   }
@@ -103,12 +110,12 @@ function addPagers(container, tabs) {
     nav.setAttribute("aria-label", "Más secciones");
     nav.innerHTML =
       (prev ? '<button type="button" class="tab-pager-btn tab-pager-prev">' + ARROW_LEFT +
-        '<span><small>Anterior</small>' + label(prev) + "</span></button>" : "<span></span>") +
+        '<span><small>Anterior</small>' + escapeHtml(label(prev)) + "</span></button>" : "<span></span>") +
       '<span class="tab-pager-dots" aria-hidden="true">' +
         tabs.map(function (_, k) { return '<i class="' + (k === i ? "on" : "") + '"></i>'; }).join("") +
       "</span>" +
       (next ? '<button type="button" class="tab-pager-btn tab-pager-next"><span><small>Siguiente</small>' +
-        label(next) + "</span>" + ARROW_RIGHT + "</button>" : "<span></span>");
+        escapeHtml(label(next)) + "</span>" + ARROW_RIGHT + "</button>" : "<span></span>");
     panel.appendChild(nav);
     if (prev) nav.querySelector(".tab-pager-prev").addEventListener("click", function () { go(container, tabs, prev); });
     if (next) nav.querySelector(".tab-pager-next").addEventListener("click", function () { go(container, tabs, next); });

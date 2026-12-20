@@ -453,7 +453,6 @@ button.timeline-link { border: 0; font-family: inherit; cursor: pointer; }
 .skill-card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
 
 /* SERVICES */
-.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
 .service-card {
   display: flex;
   flex-direction: column;
@@ -1037,12 +1036,13 @@ button.project-shot:focus-visible, .page-btn:focus-visible, .viewer-nav:focus-vi
 .viewer-text { margin: 0 0 10px; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
 
 /* REVEAL ANIMATION */
-.reveal {
+/* Only hidden when JS is running (html.js); html.reveal-all is the safety net */
+html.js .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
 }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
+html.js .reveal.in-view, html.reveal-all .reveal { opacity: 1; transform: translateY(0); }
 
 /* PRESS FEEDBACK: everything you can tap answers the touch. */
 .page-btn:active:not(:disabled), .tab:active, .tab-pager-btn:active, .theme-toggle:active,
@@ -1068,7 +1068,7 @@ button.project-shot:focus-visible, .page-btn:focus-visible, .viewer-nav:focus-vi
   .modal, .modal-backdrop.open .modal { transform: none; }
   .viewer-stage img { transition: opacity 150ms ease; }
   .nav-links { transition: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html.js .reveal { opacity: 1; transform: none; transition: none; }
   .scroll-cue { animation: none; }
   .tab-scroll-right { animation: none; }
 }
@@ -1076,7 +1076,6 @@ button.project-shot:focus-visible, .page-btn:focus-visible, .viewer-nav:focus-vi
 /* RESPONSIVE */
 @media (max-width: 860px) {
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
-  .services-grid { grid-template-columns: 1fr; }
   .testimonials-grid { grid-template-columns: 1fr; }
   .projects-grid > .project-card { flex-basis: calc((100% - 24px) / 2); }
   .contact-grid { grid-template-columns: 1fr; }
@@ -1097,9 +1096,10 @@ button.project-shot:focus-visible, .page-btn:focus-visible, .viewer-nav:focus-vi
     gap: 18px;
     border-bottom: 1px solid var(--surface-border);
     transform: translateY(-130%);
-    transition: transform 200ms ease-out;
+    visibility: hidden;
+    transition: transform 200ms ease-out, visibility 0s linear 200ms;
   }
-  .nav-links.open { transform: translateY(0); transition: transform 280ms var(--ease-drawer); }
+  .nav-links.open { transform: translateY(0); visibility: visible; transition: transform 280ms var(--ease-drawer), visibility 0s; }
   .nav-toggle { display: flex; }
 }
 

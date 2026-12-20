@@ -209,7 +209,7 @@ def test_in_page_links_to_tabs(open_page):
     page.click('.hero-tile[href="#proyectos"]')
     page.wait_for_timeout(800)
     assert page.get_attribute("#tab-proyectos", "aria-selected") == "true"
-    page.click('.timeline-link[href="#caso-minero"]', force=True) if page.locator('.timeline-link[href="#caso-minero"]').is_visible() else None
+    assert page.locator("#proyectos").is_visible()
 
 
 def test_tab_bar_shows_more_content_arrow_on_small_screens(open_page):
@@ -248,3 +248,34 @@ def test_chat_captures_open_in_viewer(open_page):
     assert "open" in page.get_attribute("#viewer", "class")
     assert "Conversación original" in page.locator("#viewerTitle").inner_text()
     assert len(page.context.pages) == 1
+
+
+def test_broken_hash_does_not_blank_the_page(browser, base_url):
+    """A link like #% used to stop every module and leave the page empty."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844})
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(base_url + "#%", wait_until="networkidle")
+    page.wait_for_timeout(600)
+    assert errors == []
+    assert page.locator(".hero-title").evaluate("e => getComputedStyle(e.closest('.reveal')).opacity") == "1"
+    ctx.close()
+
+
+def test_content_visible_without_javascript(browser, base_url):
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, java_script_enabled=False)
+    page = ctx.new_page()
+    page.goto(base_url, wait_until="load")
+    hidden = page.evaluate("[...document.querySelectorAll('.reveal')].filter(e => getComputedStyle(e).opacity === '0').length")
+    assert hidden == 0
+    assert page.locator("#instalaciones").is_visible()
+    ctx.close()
+
+
+def test_closed_mobile_menu_is_not_focusable(open_page):
+    page = open_page(390)
+    assert page.locator("#navLinks a").first.evaluate("e => getComputedStyle(e).visibility") == "hidden"
+    page.click("#navToggle")
+    page.wait_for_timeout(350)
+    assert page.locator("#navLinks a").first.is_visible()
